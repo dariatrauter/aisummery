@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-дайджест для новичков</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-glow page-glow-one"></div>
+    <div class="page-glow page-glow-two"></div>
+
+    <header class="hero">
+        <nav class="topbar">
+            <a class="logo" href="#">
+                <span class="logo-mark">AI</span>
+                <span>Starter Digest</span>
+            </a>
+            <a class="nav-button" href="#materials">Смотреть подборку</a>
+        </nav>
+
+        <section class="hero-grid">
+            <div class="hero-content">
+                <p class="eyebrow">Еженедельный старт в мире нейросетей</p>
+                <h1>AI-дайджест, который не пугает терминами</h1>
+                <p class="hero-text">
+                    9 понятных материалов для тех, кто только начинает разбираться в ChatGPT,
+                    промптах, генерации изображений и безопасном использовании AI.
+                </p>
+                <div class="hero-actions">
+                    <a class="primary-button" href="#materials">Открыть материалы</a>
+                    <button class="secondary-button" id="highlightButton" type="button">Выделить топ-3</button>
+                </div>
+            </div>
+
+            <aside class="hero-card" aria-label="Краткая информация о дайджесте">
+                <div class="orbital-card">
+                    <span class="pulse-dot"></span>
+                    <p>Для новичков</p>
+                    <strong>9 карточек</strong>
+                </div>
+                <div class="mini-stat">
+                    <span>Без сложной математики</span>
+                    <strong>100%</strong>
+                </div>
+                <div class="mini-stat accent">
+                    <span>Время на старт</span>
+                    <strong>~70 мин</strong>
+                </div>
+            </aside>
+        </section>
+    </header>
+
+    <main>
+        <section class="intro-strip" aria-label="Преимущества">
+            <div>
+                <span>01</span>
+                <p>Короткие описания без воды</p>
+            </div>
+            <div>
+                <span>02</span>
+                <p>Материалы для первого погружения</p>
+            </div>
+            <div>
+                <span>03</span>
+                <p>Работает на телефоне и компьютере</p>
+            </div>
+        </section>
+
+        <section class="materials-section" id="materials">
+            <div class="section-heading">
+                <p class="eyebrow">Подборка</p>
+                <h2>Выберите материал и начните с малого</h2>
+            </div>
+
+            <div class="cards-grid">
+                {% for material in materials %}
+                <article class="material-card">
+                    <div class="card-topline">
+                        <span class="tag">{{ material.tag }}</span>
+                        <span class="time">{{ material.time }}</span>
+                    </div>
+                    <h3>{{ material.title }}</h3>
+                    <p>{{ material.description }}</p>
+                    <a class="card-button" href="{{ material.link }}" target="_blank" rel="noopener">
+                        Открыть материал
+                    </a>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Собрано для быстрого и спокойного знакомства с AI.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
